@@ -37,6 +37,48 @@
   ],
   "items": [
     {
+      "title": "Diesel Sundays",
+      "type": "video",
+      "channel": "Palmy Flask",
+      "folder": "truck-hour",
+      "file": "videos/diesel-sundays-github.mp4"
+    },
+    {
+      "title": "Cowboy Line Dancing (Tipsy)",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/cowboy-line-dancing-tipsy.mp4"
+    },
+    {
+      "title": "Cowboy Line Dancing (Tipsy) - 30s Lyrics",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/cowboy-line-dancing-tipsy-30s-lyrics.mp4"
+    },
+    {
+      "title": "NFL Edit",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/media-generation-can-you-make-a-nfl-edit-for-me-0-a779fd5a-ff69-4fe3-80d3-42f7c96bd9dd.mp4"
+    },
+    {
+      "title": "NFL Edit (Real)",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/media-generation-can-you-make-it-real-nfl-edit-0-68bffeb4-7a3e-474d-9159-8ebb46ec0f09.mp4"
+    },
+    {
+      "title": "Mom Car Texas",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/media-generation-can-you-make-a-edit-of-this-ph-0-128af0fc-d557-4f36-9bc1-a1f7b1d56376.mp4"
+    },
+    {
       "youtubeId": "CgyLZQI9ssc",
       "title": "Ram 1500 Part 1",
       "type": "video",
