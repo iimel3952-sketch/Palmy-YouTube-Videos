@@ -1,0 +1,11 @@
+/* Palmy YouTube Videos — Upload page form (linked on pages/upload.html) */
+.form input,.form select,.form textarea{transition:border-color .15s ease,box-shadow .15s ease}
+.form input:hover,.form select:hover,.form textarea:hover{border-color:var(--link)}
+.form .is-valid{border-color:var(--ok)}
+.form .is-invalid{border-color:var(--accent)}
+.char-count{color:var(--muted);font-size:13px;margin:5px 0 0;text-align:right}
+.char-count.over{color:var(--accent);font-weight:700}
+.field-hint{color:var(--muted);font-size:13px;margin:5px 0 0}
+.form ol{line-height:1.65;padding-left:22px}
+.form #preview img{box-shadow:var(--shadow)}
+.form button.btn:disabled{opacity:.55;cursor:not-allowed}

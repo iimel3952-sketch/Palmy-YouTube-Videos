@@ -1,0 +1,7 @@
+/* Palmy YouTube Videos — Watch page player + related (linked on pages/watch.html) */
+#player{margin:16px 0}
+#player iframe{box-shadow:var(--shadow)}
+.related{margin-top:34px}
+.related h2{margin:0 0 4px}
+.watch-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:560px){.short-frame{max-width:100%}}

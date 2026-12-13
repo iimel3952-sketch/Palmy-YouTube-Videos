@@ -1,0 +1,17 @@
+/* Palmy YouTube Videos — design tokens, focus, selection, scrollbar */
+:root{
+  --bg:#070714; --panel:#12122a; --panel-2:#23234a; --line:#2a2a4a;
+  --line-2:#34345e; --text:#f4f4fb; --muted:#b9b9d6; --link:#9fd0ff;
+  --accent:#ff3b30; --accent-ink:#fff; --ok:#34c759; --warn:#ffcc00;
+  --radius:16px; --radius-sm:12px; --max:1180px;
+  --shadow:0 14px 34px rgba(0,0,0,.38);
+  --focus:0 0 0 3px rgba(159,208,255,.55);
+}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+html{scroll-behavior:smooth}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--panel-2);border-radius:999px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--line-2)}

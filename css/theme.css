@@ -1,0 +1,26 @@
+/* Palmy YouTube Videos — light theme (toggled by js/theme.js) */
+html[data-theme="light"]{
+  --bg:#f5f5fb; --panel:#fff; --panel-2:#e7e7f5; --line:#d6d6ea;
+  --line-2:#bcbce0; --text:#14142a; --muted:#55557a; --link:#0b5cad;
+  --shadow:0 14px 30px rgba(30,30,80,.14);
+}
+html[data-theme="light"] body{color:var(--text);
+  background:radial-gradient(1000px 600px at 80% -10%,#e3dcff 0,transparent 60%),
+  radial-gradient(800px 500px at 0 0,#d7ecff 0,transparent 55%),var(--bg)}
+html[data-theme="light"] a{color:var(--link)}
+html[data-theme="light"] header{background:rgba(245,245,251,.93);border-bottom-color:var(--line)}
+html[data-theme="light"] .brand{color:var(--text)}
+html[data-theme="light"] .nav a{color:var(--text)}
+html[data-theme="light"] .nav a:hover,html[data-theme="light"] .nav a.on{background:var(--panel-2);color:var(--text)}
+html[data-theme="light"] .muted{color:var(--muted)}
+html[data-theme="light"] .card{background:var(--panel);border-color:var(--line)}
+html[data-theme="light"] .tag{background:var(--panel-2)}
+html[data-theme="light"] .btn.alt{background:var(--panel-2);color:var(--text)!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+  background:var(--panel);color:var(--text);border-color:var(--line-2)}
+html[data-theme="light"] .empty{border-color:var(--line-2);color:var(--muted)}
+html[data-theme="light"] pre{background:#ececf7;border-color:var(--line)}
+html[data-theme="light"] footer{border-top-color:var(--line);color:var(--muted)}
+html[data-theme="light"] .theme-btn,html[data-theme="light"] .fav-btn,
+html[data-theme="light"] #back-to-top{color:var(--text)}
+html[data-theme="light"] #toast{background:#14142a;color:#fff}
