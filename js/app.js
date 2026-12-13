@@ -8,12 +8,11 @@ async function load(){
   return DB;
 }
 function card(v){
-  const watch = ROOT+"pages/watch.html?id="+encodeURIComponent(v.youtubeId)+"&type="+encodeURIComponent(v.type||"video");
+  const watch = v.file ? ROOT+"pages/watch.html?file="+encodeURIComponent(v.file)+"&type="+encodeURIComponent(v.type||"video") : ROOT+"pages/watch.html?id="+encodeURIComponent(v.youtubeId)+"&type="+encodeURIComponent(v.type||"video");
   const tags = (v.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
-  return `<article class="card" data-id="${esc(v.youtubeId)}"><a class="thumb" href="${watch}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.youtubeId)}/hqdefault.jpg"><span class="badge">${v.type==="short"?"Short":"Video"}</span></a>
-  <div class="body"><button type="button" class="fav-btn" data-fav="${esc(v.youtubeId)}" aria-pressed="false" title="Add to favorites">☆</button><h3>${esc(v.title)}</h3><p class="muted">${esc(v.channel||"")}</p>
-  <span class="tag">${v.type==="short"?"Short":"Video"}</span>${v.folder?`<span class="tag">${esc(v.folder)}</span>`:""}${tags}
-  <p><a href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}" target="_blank" rel="noopener">Watch on YouTube</a></p></div></article>`;
+  const media = v.file ? `<video controls preload="metadata" src="${ROOT}${esc(v.file)}" style="width:100%;aspect-ratio:${v.type==="short"?"9/16":"16/9"};background:#000"></video>` : `<a class="thumb" href="${watch}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.youtubeId)}/hqdefault.jpg"><span class="badge">${v.type==="short"?"Short":"Video"}</span></a>`;
+  const open = v.file ? `<p><a href="${watch}">Watch</a> · <a href="${ROOT}${esc(v.file)}">Open video file</a></p>` : `<p><a href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}" target="_blank" rel="noopener">Watch on YouTube</a></p>`;
+  return `<article class="card" data-id="${esc(v.youtubeId||v.file)}">${media}<div class="body"><button type="button" class="fav-btn" data-fav="${esc(v.youtubeId||v.file)}" aria-pressed="false" title="Add to favorites">☆</button><h3>${esc(v.title)}</h3><p class="muted">${esc(v.channel||"")}</p><span class="tag">${v.type==="short"?"Short":"Video"}</span>${v.folder?`<span class="tag">${esc(v.folder)}</span>`:""}${tags}${open}</div></article>`;
 }
 function render(el, items, emptyText){
   if(!el) return;
@@ -27,11 +26,11 @@ function filtered(type){
 async function initList(type, gridId){
   await load();
   const sel=$("#folder");
-  if(sel){ sel.innerHTML='<option value="">All folders</option>'+DB.folders.map(f=>`<option value="${esc(f.slug)}">${esc(f.name)}</option>`).join("");
-    sel.onchange=()=>render($(gridId),filtered(type),"Nothing here yet. Add one on the Upload page."); }
-  const q=$("#q"); if(q) q.oninput=()=>render($(gridId),filtered(type),"No matches. Try another search.");
-  render($(gridId),filtered(type), type==="short"?"No Shorts yet. Add the first one on the Upload page.":"No videos yet. Add the first one on the Upload page.");
-  const c=$("#counts"); if(c) c.textContent = DB.items.filter(v=>v.type!=="short").length+" videos · "+DB.items.filter(v=>v.type==="short").length+" Shorts · "+DB.folders.length+" folders";
+  if(sel){sel.innerHTML='<option value="">All folders</option>'+DB.folders.map(f=>`<option value="${esc(f.slug)}">${esc(f.name)}</option>`).join("");
+    sel.onchange=()=>render($(gridId),filtered(type),"Nothing here yet. Add one on the Upload page.");}
+  const q=$("#q");if(q)q.oninput=()=>render($(gridId),filtered(type),"No matches. Try another search.");
+  render($(gridId),filtered(type),type==="short"?"No Shorts yet. Add the first one on the Upload page.":"No videos yet.");
+  const c=$("#counts");if(c)c.textContent=DB.items.filter(v=>v.type!=="short").length+" videos · "+DB.items.filter(v=>v.type==="short").length+" Shorts · "+DB.folders.length+" folders";
 }
 async function initHome(){
   await load();
@@ -48,14 +47,18 @@ async function initFolders(){
 }
 async function initWatch(){
   await load();
-  const p=new URLSearchParams(location.search), id=p.get("id")||"", type=p.get("type")||"video";
-  const v=DB.items.find(x=>x.youtubeId===id);
+  const p=new URLSearchParams(location.search), id=p.get("id")||"", file=p.get("file")||"", type=p.get("type")||"video";
+  const v=file ? DB.items.find(x=>x.file===file) : DB.items.find(x=>x.youtubeId===id);
   document.title=(v?v.title:"Watch")+" · Palmy YouTube Videos";
   $("#title").textContent=v?v.title:"Watch";
   $("#meta").textContent=v?((v.channel||"")+" · "+(v.folder||"")):"";
-  if(/^[A-Za-z0-9_-]{11}$/.test(id)){
+  if(file){
+    $("#player").innerHTML=`<video controls autoplay src="${ROOT}${esc(file)}" style="width:100%;height:100%;background:#000"></video>`;
+    if(type==="short") $("#player").classList.add("short-frame");
+    const yt=$("#ytlink"); if(yt){ yt.href=ROOT+file; yt.textContent="Open video file"; }
+  } else if(/^[A-Za-z0-9_-]{11}$/.test(id)){
     $("#player").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     if(type==="short") $("#player").classList.add("short-frame");
     $("#ytlink").href="https://www.youtube.com/watch?v="+id;
-  } else $("#player").innerHTML='<div class="empty">No valid YouTube video ID in this link.</div>';
+  } else $("#player").innerHTML='<div class="empty">No valid video in this link.</div>';
 }
