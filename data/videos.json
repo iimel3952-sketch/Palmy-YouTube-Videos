@@ -1,0 +1,73 @@
+{
+  "channels": [
+    {
+      "name": "Gabe Farrell Productions",
+      "url": "https://youtube.com/@gabefarrellproductions"
+    },
+    {
+      "name": "Truck Hour",
+      "url": "https://www.youtube.com/@TruckHour"
+    },
+    {
+      "name": "Palmy Flask",
+      "url": "https://www.youtube.com/@JacksonAll-l5o"
+    }
+  ],
+  "folders": [
+    {
+      "slug": "truck-hour",
+      "name": "Truck Hour",
+      "description": "Long-form pickup truck videos."
+    },
+    {
+      "slug": "gabe-farrell-productions",
+      "name": "Gabe Farrell Productions",
+      "description": "Pickup trucks and Texas country."
+    },
+    {
+      "slug": "palmy-flask",
+      "name": "Palmy Flask",
+      "description": "Palmy Flask channel videos."
+    },
+    {
+      "slug": "shorts",
+      "name": "Shorts",
+      "description": "Vertical Shorts."
+    }
+  ],
+  "items": [
+    {
+      "youtubeId": "CgyLZQI9ssc",
+      "title": "Ram 1500 Part 1",
+      "type": "video",
+      "channel": "Truck Hour",
+      "folder": "truck-hour",
+      "tags": [
+        "Ram 1500",
+        "pickup truck"
+      ]
+    },
+    {
+      "youtubeId": "uuV3jBe2V64",
+      "title": "Ram 1500 Part 2",
+      "type": "video",
+      "channel": "Truck Hour",
+      "folder": "truck-hour",
+      "tags": [
+        "Ram 1500",
+        "pickup truck"
+      ]
+    },
+    {
+      "youtubeId": "lONECWq_xf8",
+      "title": "Ram 1500 Part 3",
+      "type": "video",
+      "channel": "Truck Hour",
+      "folder": "truck-hour",
+      "tags": [
+        "Ram 1500",
+        "pickup truck"
+      ]
+    }
+  ]
+}
