@@ -145,6 +145,13 @@
       "channel": "Palmy Flask",
       "folder": "palmy-flask",
       "file": "videos/tipsy-music-video.mp4"
+        },
+        {
+      "title": "Cowboy Live Concert",
+      "type": "video",
+      "channel": "Palmy Flask",
+      "folder": "palmy-flask",
+      "file": "videos/cowboy-live-concert-stage.mp4"
     }
   ]
 }
