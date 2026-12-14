@@ -110,6 +110,41 @@
         "Ram 1500",
         "pickup truck"
       ]
+    },
+    {
+      "title": "Pickup Truck Fast Cuts No Words",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/pickup-truck-fast-cuts-no-words.mp4"
+    },
+    {
+      "title": "Cowboy Fast Cuts Like CapCut",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/cowboy-fast-cuts-like-capcut.mp4"
+    },
+    {
+      "title": "Truck Short Cool Transitions",
+      "type": "short",
+      "channel": "Palmy Flask",
+      "folder": "shorts",
+      "file": "shorts/truck-short-cool-transitions.mp4"
+    },
+    {
+      "title": "Pickup Truck Long Form Lyrics Matched",
+      "type": "video",
+      "channel": "Palmy Flask",
+      "folder": "truck-hour",
+      "file": "videos/pickup-truck-long-form-lyrics-matched.mp4"
+    },
+    {
+      "title": "Tipsy Music Video",
+      "type": "video",
+      "channel": "Palmy Flask",
+      "folder": "palmy-flask",
+      "file": "videos/tipsy-music-video.mp4"
     }
   ]
 }
