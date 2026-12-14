@@ -1,5 +1,11 @@
 # Palmy YouTube Videos
 
+![Pickup trucks](assets/truck-photo.jpg)
+
+![Truck edit](assets/truck-edit.gif)
+
+*Pickup trucks and a truck edit from Palmy.*
+
 Videos + Shorts website for Palmy — video page, Shorts page, folders,
 upload preparation, and a backend. Full multi-page website, mobile + desktop.
 
