@@ -152,6 +152,13 @@
       "channel": "Palmy Flask",
       "folder": "palmy-flask",
       "file": "videos/cowboy-live-concert-stage.mp4"
+        },
+        {
+      "title": "Cowboy Singing Live Concert",
+      "type": "video",
+      "channel": "Palmy Flask",
+      "folder": "palmy-flask",
+      "file": "videos/cowboy-singing-live-concert.mp4"
     }
   ]
 }
